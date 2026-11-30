@@ -39,7 +39,7 @@ def get_trainer(model, train_dataset, eval_dataset, data_collator, output_dir):
     # Use standard values for training arguments
     training_args = TrainingArguments(
         output_dir=output_dir,
-        evaluation_strategy="epoch",
+        eval_strategy="epoch",
         save_strategy="epoch",
         save_total_limit=1,
         learning_rate=2e-5,
@@ -56,7 +56,7 @@ def get_trainer(model, train_dataset, eval_dataset, data_collator, output_dir):
         args=training_args,
         train_dataset=train_dataset,
         eval_dataset=eval_dataset,
-        tokenizer=tokenizer,
+        processing_class=tokenizer,
         data_collator=data_collator,
         compute_metrics=compute_metrics,
     )
