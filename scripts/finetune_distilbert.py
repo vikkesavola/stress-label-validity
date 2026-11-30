@@ -41,6 +41,7 @@ def get_trainer(model, train_dataset, eval_dataset, data_collator, output_dir):
         output_dir=output_dir,
         evaluation_strategy="epoch",
         save_strategy="epoch",
+        save_total_limit=1,
         learning_rate=2e-5,
         per_device_train_batch_size=16,
         per_device_eval_batch_size=16,
@@ -91,22 +92,34 @@ def main():
 
 
     # train the model on reddit combi
-    trainer_rc = get_trainer(load_model(), tokenized_rc_train, tokenized_rc_val, data_collator, output_dir=f"{DATA_DIR}/results/rc") 
+    trainer_rc = get_trainer(load_model(), tokenized_rc_train, tokenized_rc_val, data_collator, output_dir="/content/checkpoints/rc") 
     trainer_rc.train()
 
-    # evaluate the model on dreaddit test set
+    # evaluate the model fine-tuned on reddit combi on reddit combi test set
+    out_rc = trainer_rc.predict(tokenized_rc_test)
+    preds = np.argmax(out_rc.predictions, axis=1)
+    pd.DataFrame({"label": out_rc.label_ids, "pred": preds}).to_csv(f"{DATA_DIR}/results/rc_model_on_rc_test.csv", index=False)
+
+    # evaluate the model fine-tuned on reddit combi on dreaddit test set
     out_rc = trainer_rc.predict(tokenized_dr_test)
     preds = np.argmax(out_rc.predictions, axis=1)
     pd.DataFrame({"label": out_rc.label_ids, "pred": preds}).to_csv(f"{DATA_DIR}/results/rc_model_on_dr_test.csv", index=False)
 
+
     # train the model on dreaddit
-    trainer_dr = get_trainer(load_model(), tokenized_dr_train, tokenized_dr_val, data_collator, output_dir=f"{DATA_DIR}/results/dr") 
+    trainer_dr = get_trainer(load_model(), tokenized_dr_train, tokenized_dr_val, data_collator, output_dir="/content/checkpoints/dr") 
     trainer_dr.train()
 
-    # evaluate the model on reddit combi test set
+    # evaluate the model fine-tuned on dreaddit on dreaddit test set
+    out_dr = trainer_dr.predict(tokenized_dr_test)
+    preds = np.argmax(out_dr.predictions, axis=1)
+    pd.DataFrame({"label": out_dr.label_ids, "pred": preds}).to_csv(f"{DATA_DIR}/results/dr_model_on_dr_test.csv", index=False)
+
+    # evaluate the model fine-tuned on dreaddit on reddit combi test set
     out_dr = trainer_dr.predict(tokenized_rc_test)
     preds = np.argmax(out_dr.predictions, axis=1)
     pd.DataFrame({"label": out_dr.label_ids, "pred": preds}).to_csv(f"{DATA_DIR}/results/dr_model_on_rc_test.csv", index=False)
+
 
 
 if __name__ == "__main__":
