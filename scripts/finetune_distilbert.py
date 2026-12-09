@@ -6,7 +6,6 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 import sklearn
-import evaluate
 from sklearn.metrics import f1_score
 from transformers import AutoTokenizer, Trainer, pipeline, DataCollatorWithPadding, AutoModelForSequenceClassification, TrainingArguments, Trainer
 from datasets import Dataset
