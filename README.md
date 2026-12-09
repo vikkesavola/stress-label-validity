@@ -1,5 +1,7 @@
 # Emotion-Based Stress Labels vs. Human Judgement: A Case Study on Reddit Combi and Dreaddit
 
+[Read the report](project-report.pdf)
+
 ## Contents
 
 - `data/raw`: the original datasets (Reddit Combi and Dreaddit)
