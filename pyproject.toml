@@ -3,9 +3,6 @@ name = "stress-label-validity"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "Vikke", email = "vikke.savola@gmail.com" }
-]
 requires-python = ">=3.13"
 dependencies = [
     "jupyterlab>=4.6.6",

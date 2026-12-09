@@ -75,7 +75,7 @@ def main():
 
     dr_train = pd.read_csv(f"{DATA_DIR}/processed/dr_train.csv")
     dr_val = pd.read_csv(f"{DATA_DIR}/processed/dr_val.csv")
-    dr_test = pd.read_csv(f"{DATA_DIR}/raw/dreaddit_test.csv")
+    dr_test = pd.read_csv(f"{DATA_DIR}/raw/dreaddit-test.csv")
 
 
     # tokenize the datasets

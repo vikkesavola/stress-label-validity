@@ -32,11 +32,11 @@ def main():
 
   rc = load_excel("../data/raw/reddit_combi.xlsx")
   rc_results = rc_predict(rc, classifier)
-  rc_results.to_csv("../data/processed/rc_predictions.csv", index=False)
+  rc_results.to_csv("../data/results/rc_predictions.csv", index=False)
 
   dr = load_csv("../data/processed/dreaddit_combined.csv")
   dr_results = dr_predict(dr, classifier)
-  dr_results.to_csv("../data/processed/dr_predictions.csv", index=False)
+  dr_results.to_csv("../data/results/dr_predictions.csv", index=False)
 
 if __name__ == "__main__":
     main()
